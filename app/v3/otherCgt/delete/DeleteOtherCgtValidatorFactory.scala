@@ -18,21 +18,13 @@ package v3.otherCgt.delete
 
 import api.config.AppConfig
 import api.controllers.validators.Validator
-import v3.otherCgt.delete.DeleteOtherCgtSchema.Def1
-import v3.otherCgt.delete.def1.Def1_DeleteOtherCgtValidator
 import v3.otherCgt.delete.model.request.DeleteOtherCgtRequestData
 
 import javax.inject.Inject
 
 class DeleteOtherCgtValidatorFactory @Inject() (appConfig: AppConfig) {
 
-  def validator(nino: String, taxYear: String): Validator[DeleteOtherCgtRequestData] = {
-
-    val schema = DeleteOtherCgtSchema.schema
-
-    schema match {
-      case Def1 => new Def1_DeleteOtherCgtValidator(nino, taxYear)(appConfig)
-    }
-  }
+  def validator(nino: String, taxYear: String): Validator[DeleteOtherCgtRequestData] =
+    DeleteOtherCgtValidator(nino, taxYear)(appConfig)
 
 }

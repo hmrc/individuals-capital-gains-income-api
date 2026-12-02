@@ -27,7 +27,6 @@ import api.utils.MockIdGenerator
 import play.api.Configuration
 import play.api.libs.json.JsValue
 import play.api.mvc.Result
-import v3.otherCgt.delete.def1.model.request.Def1_DeleteOtherCgtRequestData
 import v3.otherCgt.delete.model.request.DeleteOtherCgtRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -46,7 +45,7 @@ class DeleteOtherCgtControllerSpec
 
   val taxYear: String = "2019-20"
 
-  val requestData: DeleteOtherCgtRequestData = Def1_DeleteOtherCgtRequestData(
+  val requestData: DeleteOtherCgtRequestData = DeleteOtherCgtRequestData(
     nino = Nino(validNino),
     taxYear = TaxYear.fromMtd(taxYear)
   )

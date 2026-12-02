@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v3.otherCgt.delete.def1
+package v3.otherCgt.delete
 
 import api.config.AppConfig
 import api.controllers.validators.Validator
@@ -23,12 +23,11 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
-import v3.otherCgt.delete.def1.model.request.Def1_DeleteOtherCgtRequestData
 import v3.otherCgt.delete.model.request.DeleteOtherCgtRequestData
 
 import javax.inject.Inject
 
-class Def1_DeleteOtherCgtValidator @Inject() (nino: String, taxYear: String)(appConfig: AppConfig) extends Validator[DeleteOtherCgtRequestData] {
+class DeleteOtherCgtValidator @Inject() (nino: String, taxYear: String)(appConfig: AppConfig) extends Validator[DeleteOtherCgtRequestData] {
 
   private lazy val minimumTaxYear = appConfig.minimumPermittedTaxYear
 
@@ -38,6 +37,6 @@ class Def1_DeleteOtherCgtValidator @Inject() (nino: String, taxYear: String)(app
     (
       ResolveNino(nino),
       resolveTaxYear(taxYear)
-    ).mapN(Def1_DeleteOtherCgtRequestData.apply)
+    ).mapN(DeleteOtherCgtRequestData.apply)
 
 }

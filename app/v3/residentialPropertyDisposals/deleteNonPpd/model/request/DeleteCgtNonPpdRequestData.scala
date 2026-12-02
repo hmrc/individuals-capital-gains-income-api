@@ -18,7 +18,4 @@ package v3.residentialPropertyDisposals.deleteNonPpd.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-trait DeleteCgtNonPpdRequestData {
-  def nino: Nino
-  def taxYear: TaxYear
-}
+case class DeleteCgtNonPpdRequestData(nino: Nino, taxYear: TaxYear)

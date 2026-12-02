@@ -18,21 +18,13 @@ package v3.residentialPropertyDisposals.deleteNonPpd
 
 import api.config.AppConfig
 import api.controllers.validators.Validator
-import v3.residentialPropertyDisposals.deleteNonPpd.DeleteCgtNonPpdSchema.Def1
-import v3.residentialPropertyDisposals.deleteNonPpd.def1.Def1_DeleteCgtNonPpdValidator
 import v3.residentialPropertyDisposals.deleteNonPpd.model.request.DeleteCgtNonPpdRequestData
 
 import javax.inject.Inject
 
 class DeleteCgtNonPpdValidatorFactory @Inject() (appConfig: AppConfig) {
 
-  def validator(nino: String, taxYear: String): Validator[DeleteCgtNonPpdRequestData] = {
-
-    val schema = DeleteCgtNonPpdSchema.schema
-
-    schema match {
-      case Def1 => new Def1_DeleteCgtNonPpdValidator(nino, taxYear)(appConfig)
-    }
-  }
+  def validator(nino: String, taxYear: String): Validator[DeleteCgtNonPpdRequestData] =
+    DeleteCgtNonPpdValidator(nino, taxYear)(appConfig)
 
 }

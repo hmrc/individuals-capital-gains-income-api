@@ -14,17 +14,15 @@
  * limitations under the License.
  */
 
-package v3.residentialPropertyDisposals.deleteNonPpd.def1
+package v3.otherCgt.delete
 
 import api.config.MockAppConfig
 import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import support.UnitSpec
-import v3.residentialPropertyDisposals.deleteNonPpd.DeleteCgtNonPpdValidatorFactory
-import v3.residentialPropertyDisposals.deleteNonPpd.def1.model.request.Def1_DeleteCgtNonPpdRequestData
-import v3.residentialPropertyDisposals.deleteNonPpd.model.request.DeleteCgtNonPpdRequestData
+import v3.otherCgt.delete.model.request.DeleteOtherCgtRequestData
 
-class Def1_DeleteCgtNonPpdValidatorSpec extends UnitSpec with MockAppConfig {
+class DeleteOtherCgtValidatorSpec extends UnitSpec with MockAppConfig {
   private implicit val correlationId: String = "1234"
   private val validNino                      = "AA123456A"
   private val validTaxYear                   = "2020-21"
@@ -32,8 +30,7 @@ class Def1_DeleteCgtNonPpdValidatorSpec extends UnitSpec with MockAppConfig {
   private val parsedNino    = Nino(validNino)
   private val parsedTaxYear = TaxYear.fromMtd(validTaxYear)
 
-  private val validatorFactory                         = new DeleteCgtNonPpdValidatorFactory(mockAppConfig)
-  private def validator(nino: String, taxYear: String) = validatorFactory.validator(nino, taxYear)
+  private def validator(nino: String, taxYear: String) = new DeleteOtherCgtValidator(nino, taxYear)(mockAppConfig).validateAndWrapResult()
 
   class Test {
 
@@ -45,18 +42,19 @@ class Def1_DeleteCgtNonPpdValidatorSpec extends UnitSpec with MockAppConfig {
 
   "validator" should {
     "return the parsed domain object" when {
-      "passed a valid request" in new Test {
-        val result: Either[ErrorWrapper, DeleteCgtNonPpdRequestData] =
-          validator(validNino, validTaxYear).validateAndWrapResult()
+      "a valid request is supplied" in new Test {
+        val result: Either[ErrorWrapper, DeleteOtherCgtRequestData] =
+          validator(validNino, validTaxYear)
 
-        result shouldBe Right(Def1_DeleteCgtNonPpdRequestData(parsedNino, parsedTaxYear))
+        result shouldBe Right(DeleteOtherCgtRequestData(parsedNino, parsedTaxYear))
+
       }
     }
 
     "return NinoFormatError error" when {
       "an invalid nino is supplied" in new Test {
-        val result: Either[ErrorWrapper, DeleteCgtNonPpdRequestData] =
-          validator("A12344A", validTaxYear).validateAndWrapResult()
+        val result: Either[ErrorWrapper, DeleteOtherCgtRequestData] =
+          validator("A12344A", validTaxYear)
 
         result shouldBe Left(ErrorWrapper(correlationId, NinoFormatError))
       }
@@ -64,8 +62,8 @@ class Def1_DeleteCgtNonPpdValidatorSpec extends UnitSpec with MockAppConfig {
 
     "return TaxYearFormatError error" when {
       "an invalid tax year is supplied" in new Test {
-        val result: Either[ErrorWrapper, DeleteCgtNonPpdRequestData] =
-          validator(validNino, "20178").validateAndWrapResult()
+        val result: Either[ErrorWrapper, DeleteOtherCgtRequestData] =
+          validator(validNino, "20178")
 
         result shouldBe Left(ErrorWrapper(correlationId, TaxYearFormatError))
       }
@@ -73,17 +71,17 @@ class Def1_DeleteCgtNonPpdValidatorSpec extends UnitSpec with MockAppConfig {
 
     "return RuleTaxYearRangeInvalidError error" when {
       "an invalid tax year range is supplied" in new Test {
-        val result: Either[ErrorWrapper, DeleteCgtNonPpdRequestData] =
-          validator(validNino, "2019-21").validateAndWrapResult()
+        val result: Either[ErrorWrapper, DeleteOtherCgtRequestData] =
+          validator(validNino, "2019-21")
 
         result shouldBe Left(ErrorWrapper(correlationId, RuleTaxYearRangeInvalidError))
       }
     }
 
     "return RuleTaxYearNotSupportedError error" when {
-      "a tax year before the minimum tax year is supplied" in new Test {
-        val result: Either[ErrorWrapper, DeleteCgtNonPpdRequestData] =
-          validator(validNino, "2018-19").validateAndWrapResult()
+      "an invalid tax year is supplied" in new Test {
+        val result: Either[ErrorWrapper, DeleteOtherCgtRequestData] =
+          validator(validNino, "2018-19")
 
         result shouldBe Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError))
       }
@@ -91,8 +89,8 @@ class Def1_DeleteCgtNonPpdValidatorSpec extends UnitSpec with MockAppConfig {
 
     "return multiple errors" when {
       "request supplied has multiple errors" in new Test {
-        val result: Either[ErrorWrapper, DeleteCgtNonPpdRequestData] =
-          validator("A12344A", "20178").validateAndWrapResult()
+        val result: Either[ErrorWrapper, DeleteOtherCgtRequestData] =
+          validator("A12344A", "20178")
 
         result shouldBe Left(
           ErrorWrapper(

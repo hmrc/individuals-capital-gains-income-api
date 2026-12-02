@@ -14,16 +14,15 @@
  * limitations under the License.
  */
 
-package v3.residentialPropertyDisposals.deleteCgtPpdOverrides.def1
+package v3.residentialPropertyDisposals.deleteCgtPpdOverrides
 
 import api.config.MockAppConfig
 import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import support.UnitSpec
-import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.DeleteCgtPpdOverridesValidatorFactory
-import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.def1.model.request.Def1_DeleteCgtPpdOverridesRequestData
+import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.model.request.DeleteCgtPpdOverridesRequestData
 
-class Def1_DeleteCgtPpdOverridesValidatorSpec extends UnitSpec with MockAppConfig {
+class DeleteCgtPpdOverridesValidatorSpec extends UnitSpec with MockAppConfig {
 
   private implicit val correlationId: String = "1234"
 
@@ -50,7 +49,7 @@ class Def1_DeleteCgtPpdOverridesValidatorSpec extends UnitSpec with MockAppConfi
     "return the parsed domain object" when {
       "a valid request is supplied" in new Test {
         val result = validator(validNino, validTaxYear).validateAndWrapResult()
-        result shouldBe Right(Def1_DeleteCgtPpdOverridesRequestData(parsedNino, parsedTaxYear))
+        result shouldBe Right(DeleteCgtPpdOverridesRequestData(parsedNino, parsedTaxYear))
       }
     }
 
