@@ -19,7 +19,6 @@ package v3.residentialPropertyDisposals.deleteCgtPpdOverrides
 import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import support.UnitSpec
-import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.def1.Def1_DeleteCgtPpdOverridesValidator
 import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.model.request.DeleteCgtPpdOverridesRequestData
 
 class DeleteCgtPpdOverridesValidatorFactorySpec extends UnitSpec with MockAppConfig {
@@ -30,10 +29,10 @@ class DeleteCgtPpdOverridesValidatorFactorySpec extends UnitSpec with MockAppCon
   private val validatorFactory = new DeleteCgtPpdOverridesValidatorFactory(mockAppConfig)
 
   "validator" should {
-    "return the Def1 validator" when {
-      "given a request handled by a Def1 schema" in {
+    "return the validator" when {
+      "given a request" in {
         val result: Validator[DeleteCgtPpdOverridesRequestData] = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_DeleteCgtPpdOverridesValidator]
+        result shouldBe a[DeleteCgtPpdOverridesValidator]
 
       }
     }

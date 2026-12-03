@@ -19,7 +19,6 @@ package v3.otherCgt.delete
 import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import support.UnitSpec
-import v3.otherCgt.delete.def1.Def1_DeleteOtherCgtValidator
 import v3.otherCgt.delete.model.request.DeleteOtherCgtRequestData
 
 class DeleteOtherCgtValidatorFactorySpec extends UnitSpec with MockAppConfig {
@@ -30,10 +29,10 @@ class DeleteOtherCgtValidatorFactorySpec extends UnitSpec with MockAppConfig {
   private val validatorFactory = new DeleteOtherCgtValidatorFactory(mockAppConfig)
 
   "validator" should {
-    "return the Def1 validator" when {
-      "given a request handled by a Def1 schema" in {
+    "return the validator" when {
+      "given a request" in {
         val result: Validator[DeleteOtherCgtRequestData] = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_DeleteOtherCgtValidator]
+        result shouldBe a[DeleteOtherCgtValidator]
 
       }
     }

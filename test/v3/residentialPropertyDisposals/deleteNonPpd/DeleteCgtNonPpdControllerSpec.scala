@@ -27,7 +27,6 @@ import api.utils.MockIdGenerator
 import play.api.Configuration
 import play.api.libs.json.JsValue
 import play.api.mvc.Result
-import v3.residentialPropertyDisposals.deleteNonPpd.def1.model.request.Def1_DeleteCgtNonPpdRequestData
 import v3.residentialPropertyDisposals.deleteNonPpd.model.request.DeleteCgtNonPpdRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -46,7 +45,7 @@ class DeleteCgtNonPpdControllerSpec
 
   val taxYear: String = "2019-20"
 
-  val requestData: DeleteCgtNonPpdRequestData = Def1_DeleteCgtNonPpdRequestData(
+  val requestData: DeleteCgtNonPpdRequestData = DeleteCgtNonPpdRequestData(
     nino = Nino(validNino),
     taxYear = TaxYear.fromMtd(taxYear)
   )

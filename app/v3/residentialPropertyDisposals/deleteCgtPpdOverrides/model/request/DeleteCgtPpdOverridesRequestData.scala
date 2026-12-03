@@ -18,7 +18,4 @@ package v3.residentialPropertyDisposals.deleteCgtPpdOverrides.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-trait DeleteCgtPpdOverridesRequestData {
-  def nino: Nino
-  def taxYear: TaxYear
-}
+case class DeleteCgtPpdOverridesRequestData(nino: Nino, taxYear: TaxYear)

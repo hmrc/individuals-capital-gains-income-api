@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v3.residentialPropertyDisposals.deleteNonPpd.def1
+package v3.residentialPropertyDisposals.deleteCgtPpdOverrides
 
 import api.config.AppConfig
 import api.controllers.validators.Validator
@@ -23,21 +23,21 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
-import v3.residentialPropertyDisposals.deleteNonPpd.def1.model.request.Def1_DeleteCgtNonPpdRequestData
-import v3.residentialPropertyDisposals.deleteNonPpd.model.request.DeleteCgtNonPpdRequestData
+import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.model.request.DeleteCgtPpdOverridesRequestData
 
 import javax.inject.Inject
 
-class Def1_DeleteCgtNonPpdValidator @Inject() (nino: String, taxYear: String)(appConfig: AppConfig) extends Validator[DeleteCgtNonPpdRequestData] {
+class DeleteCgtPpdOverridesValidator @Inject() (nino: String, taxYear: String)(appConfig: AppConfig)
+    extends Validator[DeleteCgtPpdOverridesRequestData] {
 
   private lazy val minimumTaxYear = appConfig.minimumPermittedTaxYear
 
   private lazy val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = TaxYear.fromDownstreamInt(minimumTaxYear))
 
-  def validate: Validated[Seq[MtdError], DeleteCgtNonPpdRequestData] =
+  def validate: Validated[Seq[MtdError], DeleteCgtPpdOverridesRequestData] =
     (
       ResolveNino(nino),
       resolveTaxYear(taxYear)
-    ).mapN(Def1_DeleteCgtNonPpdRequestData.apply)
+    ).mapN(DeleteCgtPpdOverridesRequestData.apply)
 
 }

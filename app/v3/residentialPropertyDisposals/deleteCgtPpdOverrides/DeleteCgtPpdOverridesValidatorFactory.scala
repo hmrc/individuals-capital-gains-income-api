@@ -18,8 +18,6 @@ package v3.residentialPropertyDisposals.deleteCgtPpdOverrides
 
 import api.config.AppConfig
 import api.controllers.validators.Validator
-import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.DeleteCgtPpdOverridesSchema.Def1
-import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.def1.Def1_DeleteCgtPpdOverridesValidator
 import v3.residentialPropertyDisposals.deleteCgtPpdOverrides.model.request.DeleteCgtPpdOverridesRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -27,13 +25,7 @@ import javax.inject.{Inject, Singleton}
 @Singleton
 class DeleteCgtPpdOverridesValidatorFactory @Inject() (appConfig: AppConfig) {
 
-  def validator(nino: String, taxYear: String): Validator[DeleteCgtPpdOverridesRequestData] = {
-
-    val schema = DeleteCgtPpdOverridesSchema.schema
-
-    schema match {
-      case Def1 => new Def1_DeleteCgtPpdOverridesValidator(nino, taxYear)(appConfig)
-    }
-  }
+  def validator(nino: String, taxYear: String): Validator[DeleteCgtPpdOverridesRequestData] =
+    DeleteCgtPpdOverridesValidator(nino, taxYear)(appConfig)
 
 }

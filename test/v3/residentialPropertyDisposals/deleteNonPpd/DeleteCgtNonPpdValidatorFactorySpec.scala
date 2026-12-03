@@ -19,7 +19,6 @@ package v3.residentialPropertyDisposals.deleteNonPpd
 import api.config.MockAppConfig
 import api.controllers.validators.Validator
 import support.UnitSpec
-import v3.residentialPropertyDisposals.deleteNonPpd.def1.Def1_DeleteCgtNonPpdValidator
 import v3.residentialPropertyDisposals.deleteNonPpd.model.request.DeleteCgtNonPpdRequestData
 
 class DeleteCgtNonPpdValidatorFactorySpec extends UnitSpec with MockAppConfig {
@@ -30,10 +29,10 @@ class DeleteCgtNonPpdValidatorFactorySpec extends UnitSpec with MockAppConfig {
   private val validatorFactory = new DeleteCgtNonPpdValidatorFactory(mockAppConfig)
 
   "validator" should {
-    "return the Def1 validator" when {
-      "given a request handled by a Def1 schema" in {
+    "return the validator" when {
+      "given a request" in {
         val result: Validator[DeleteCgtNonPpdRequestData] = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_DeleteCgtNonPpdValidator]
+        result shouldBe a[DeleteCgtNonPpdValidator]
 
       }
     }
