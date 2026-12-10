@@ -18,14 +18,13 @@ package v3.residentialPropertyDisposals.createAmendCgtPpdOverrides.def1.model.re
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.*
-import utils.JsonUtils
 import v3.residentialPropertyDisposals.createAmendCgtPpdOverrides.model.request.CreateAmendCgtPpdOverridesRequestBody
 
 case class Def1_CreateAmendCgtPpdOverridesRequestBody(multiplePropertyDisposals: Option[Seq[MultiplePropertyDisposals]],
                                                       singlePropertyDisposals: Option[Seq[SinglePropertyDisposals]])
     extends CreateAmendCgtPpdOverridesRequestBody
 
-object Def1_CreateAmendCgtPpdOverridesRequestBody extends JsonUtils {
+object Def1_CreateAmendCgtPpdOverridesRequestBody {
   val empty: Def1_CreateAmendCgtPpdOverridesRequestBody = Def1_CreateAmendCgtPpdOverridesRequestBody(None, None)
 
   implicit val reads: Reads[Def1_CreateAmendCgtPpdOverridesRequestBody] = Json.format[Def1_CreateAmendCgtPpdOverridesRequestBody]
