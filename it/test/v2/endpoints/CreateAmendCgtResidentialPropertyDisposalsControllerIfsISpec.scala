@@ -331,6 +331,7 @@ class CreateAmendCgtResidentialPropertyDisposalsControllerIfsISpec extends Integ
 
         val response: WSResponse = await(request.put(validRequestJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
 
@@ -345,6 +346,7 @@ class CreateAmendCgtResidentialPropertyDisposalsControllerIfsISpec extends Integ
 
         val response: WSResponse = await(request.put(validRequestJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
     }
@@ -373,6 +375,7 @@ class CreateAmendCgtResidentialPropertyDisposalsControllerIfsISpec extends Integ
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
 
           s"validation fails with ${expectedError.code} error${scenario.fold("")(scenario => s" for $scenario scenario")}" in new TysHipTest {
@@ -390,6 +393,7 @@ class CreateAmendCgtResidentialPropertyDisposalsControllerIfsISpec extends Integ
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -429,6 +433,7 @@ class CreateAmendCgtResidentialPropertyDisposalsControllerIfsISpec extends Integ
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
 
           }
         }
@@ -447,6 +452,7 @@ class CreateAmendCgtResidentialPropertyDisposalsControllerIfsISpec extends Integ
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
 
           }
         }

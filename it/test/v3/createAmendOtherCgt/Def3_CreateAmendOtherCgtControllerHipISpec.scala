@@ -436,6 +436,8 @@ class Def3_CreateAmendOtherCgtControllerHipISpec extends IntegrationBaseSpec wit
 
         val response: WSResponse = await(request.put(fullRequestBodyMtdJson))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made with future disposalDates within the current tax year and suspendTemporalValidations is true" in new Test {
@@ -456,6 +458,8 @@ class Def3_CreateAmendOtherCgtControllerHipISpec extends IntegrationBaseSpec wit
 
         val response: WSResponse = await(request.put(futureDisposalDatesRequestBodyMtdJson(futureDisposalDate)))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made with future disposalDates within a future tax year and suspendTemporalValidations is true" in new Test {
@@ -476,6 +480,8 @@ class Def3_CreateAmendOtherCgtControllerHipISpec extends IntegrationBaseSpec wit
 
         val response: WSResponse = await(request.put(futureDisposalDatesRequestBodyMtdJson(futureDisposalDate)))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -496,6 +502,7 @@ class Def3_CreateAmendOtherCgtControllerHipISpec extends IntegrationBaseSpec wit
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -530,6 +537,7 @@ class Def3_CreateAmendOtherCgtControllerHipISpec extends IntegrationBaseSpec wit
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

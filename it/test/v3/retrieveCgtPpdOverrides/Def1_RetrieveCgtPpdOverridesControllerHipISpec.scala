@@ -78,6 +78,7 @@ class Def1_RetrieveCgtPpdOverridesControllerHipISpec extends IntegrationBaseSpec
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "a valid request is made pre-TYS" in new Test {
@@ -97,6 +98,7 @@ class Def1_RetrieveCgtPpdOverridesControllerHipISpec extends IntegrationBaseSpec
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -124,6 +126,7 @@ class Def1_RetrieveCgtPpdOverridesControllerHipISpec extends IntegrationBaseSpec
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -152,6 +155,7 @@ class Def1_RetrieveCgtPpdOverridesControllerHipISpec extends IntegrationBaseSpec
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
