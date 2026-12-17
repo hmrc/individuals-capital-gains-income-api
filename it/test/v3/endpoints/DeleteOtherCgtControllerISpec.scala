@@ -80,6 +80,7 @@ class DeleteOtherCgtControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
 
           s"validation fails with ${expectedBody.code} error" in new TysHipTest with Test {
@@ -96,6 +97,7 @@ class DeleteOtherCgtControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -122,6 +124,7 @@ class DeleteOtherCgtControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -138,6 +141,7 @@ class DeleteOtherCgtControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

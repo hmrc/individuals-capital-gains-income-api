@@ -403,6 +403,7 @@ class CreateAmendOtherCgtControllerISpec extends IntegrationBaseSpec with WireMo
 
         val response: WSResponse = await(request.put(validRequestJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made TYS to HIP" in new TysHipTest {
@@ -413,6 +414,7 @@ class CreateAmendOtherCgtControllerISpec extends IntegrationBaseSpec with WireMo
 
         val response: WSResponse = await(request.put(validRequestJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -450,6 +452,7 @@ class CreateAmendOtherCgtControllerISpec extends IntegrationBaseSpec with WireMo
               response.status shouldBe expectedStatus
               response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
               response.header("Content-Type") shouldBe Some("application/json")
+              response.header("X-CorrelationId").nonEmpty shouldBe true
             }
         }
 
@@ -463,6 +466,7 @@ class CreateAmendOtherCgtControllerISpec extends IntegrationBaseSpec with WireMo
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
       }
@@ -479,6 +483,7 @@ class CreateAmendOtherCgtControllerISpec extends IntegrationBaseSpec with WireMo
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -493,6 +498,7 @@ class CreateAmendOtherCgtControllerISpec extends IntegrationBaseSpec with WireMo
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

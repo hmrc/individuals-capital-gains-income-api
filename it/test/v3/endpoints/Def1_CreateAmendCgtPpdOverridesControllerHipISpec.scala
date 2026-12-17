@@ -387,6 +387,8 @@ class Def1_CreateAmendCgtPpdOverridesControllerHipISpec extends IntegrationBaseS
 
         val response: WSResponse = await(request.put(validRequestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
 
@@ -400,6 +402,8 @@ class Def1_CreateAmendCgtPpdOverridesControllerHipISpec extends IntegrationBaseS
 
         val response: WSResponse = await(request.put(validRequestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
     }
@@ -427,6 +431,7 @@ class Def1_CreateAmendCgtPpdOverridesControllerHipISpec extends IntegrationBaseS
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
 
           s"validation fails with ${expectedError.code} error${scenario.fold("")(scenario => s" for $scenario scenario")} for TYS tax year" in new TysHipTest {
@@ -443,6 +448,7 @@ class Def1_CreateAmendCgtPpdOverridesControllerHipISpec extends IntegrationBaseS
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -481,6 +487,7 @@ class Def1_CreateAmendCgtPpdOverridesControllerHipISpec extends IntegrationBaseS
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
 
           }
 

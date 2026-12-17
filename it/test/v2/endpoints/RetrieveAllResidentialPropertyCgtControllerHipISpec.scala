@@ -83,6 +83,7 @@ class RetrieveAllResidentialPropertyCgtControllerHipISpec extends IntegrationBas
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made without source" in new TysHipTest {
@@ -99,6 +100,7 @@ class RetrieveAllResidentialPropertyCgtControllerHipISpec extends IntegrationBas
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -126,6 +128,7 @@ class RetrieveAllResidentialPropertyCgtControllerHipISpec extends IntegrationBas
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -155,6 +158,7 @@ class RetrieveAllResidentialPropertyCgtControllerHipISpec extends IntegrationBas
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

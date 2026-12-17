@@ -402,6 +402,7 @@ class CreateAmendCgtPpdOverridesControllerISpec extends IntegrationBaseSpec with
 
         val response: WSResponse = await(request.put(validRequestBodyJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
 
@@ -415,6 +416,7 @@ class CreateAmendCgtPpdOverridesControllerISpec extends IntegrationBaseSpec with
 
         val response: WSResponse = await(request.put(validRequestBodyJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
     }
@@ -442,6 +444,7 @@ class CreateAmendCgtPpdOverridesControllerISpec extends IntegrationBaseSpec with
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
 
           s"validation fails with ${expectedError.code} error${scenario.fold("")(scenario => s" for $scenario scenario")} for TYS tax year" in new TysHipTest {
@@ -458,6 +461,7 @@ class CreateAmendCgtPpdOverridesControllerISpec extends IntegrationBaseSpec with
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -497,6 +501,7 @@ class CreateAmendCgtPpdOverridesControllerISpec extends IntegrationBaseSpec with
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
 
           }
         }
@@ -515,6 +520,7 @@ class CreateAmendCgtPpdOverridesControllerISpec extends IntegrationBaseSpec with
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
 
           }
         }

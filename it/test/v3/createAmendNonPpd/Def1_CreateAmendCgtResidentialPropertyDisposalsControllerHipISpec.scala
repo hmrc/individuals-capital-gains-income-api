@@ -344,7 +344,8 @@ class Def1_CreateAmendCgtResidentialPropertyDisposalsControllerHipISpec extends 
 
         val response: WSResponse = await(request.put(validRequestJson))
         response.status shouldBe NO_CONTENT
-
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -372,6 +373,7 @@ class Def1_CreateAmendCgtResidentialPropertyDisposalsControllerHipISpec extends 
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -420,6 +422,7 @@ class Def1_CreateAmendCgtResidentialPropertyDisposalsControllerHipISpec extends 
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
 
           }
         }
